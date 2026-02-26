@@ -1,9 +1,9 @@
-# Paisa Pal
+# Paisa Pal 🤑
 
-A few Zerodha portfolio things automated 
+A few Zerodha portfolio things automated 🤖
 
 ## Features
-- A Python script to place orders on Zerodha Kite at sharp 9:15 AM.
+- A Python script and a web app to place orders on Zerodha Kite at sharp 9:15 AM (default) or whatever time specified.
 - [TODO] Trailing Stoploss
 
 ## Setup
