@@ -1,6 +1,10 @@
-# Order915 - Zerodha Auto Order
+# Paisa Pal
 
-A Python script to place orders on Zerodha Kite at sharp 9:15 AM.
+A few Zerodha portfolio things automated 
+
+## Features
+- A Python script to place orders on Zerodha Kite at sharp 9:15 AM.
+- [TODO] Trailing Stoploss
 
 ## Setup
 
