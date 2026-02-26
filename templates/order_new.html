@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>New Order</h2>
+<p><small>Connected as API Key: {{ api_key }} (<a href="/setup">Change</a>)</small></p>
+<form action="/orders/" method="post">
+    <label for="symbol">Scrip Symbol
+        <input type="text" id="symbol" name="symbol" placeholder="e.g. RELIANCE" required>
+    </label>
+    
+    <label for="quantity">Quantity
+        <input type="number" id="quantity" name="quantity" placeholder="1" min="1" required>
+    </label>
+
+    <label for="price">Price (Optional - Leave blank for Market Order)
+        <input type="number" id="price" name="price" step="0.01" placeholder="0.00">
+    </label>
+
+    <label for="target_time">Time (HH:MM) - Optional (Default 09:15)
+        <input type="time" id="target_time" name="target_time">
+    </label>
+    
+    <button type="submit">Place Order</button>
+</form>
+{% endblock %}

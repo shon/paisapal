@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Order Tracker</h2>
+<p>Order: <strong id="order-details">...</strong></p>
+<p>Order ID: <span id="order-id">{{ order_id }}</span></p>
+<p>Status: <span id="order-status">PENDING</span></p>
+
+<div id="logs" class="terminal">
+</div>
+
+<script>
+    const orderId = document.getElementById('order-id').textContent;
+    const detailsEl = document.getElementById('order-details');
+    const statusEl = document.getElementById('order-status');
+    const logsEl = document.getElementById('logs');
+    let lastLogIndex = 0;
+
+    async function pollStatus() {
+        try {
+            const response = await fetch(`/orders/${orderId}`);
+            const data = await response.json();
+            
+            let details = `${data.quantity} x ${data.symbol}`;
+            if (data.price) {
+                details += ` @ ${data.price}`;
+            } else {
+                details += ` (Market)`;
+            }
+            detailsEl.textContent = details;
+
+            statusEl.textContent = data.state;
+            if (data.flag) {
+                statusEl.textContent += ` (${data.flag})`;
+            }
+
+            if (data.log_messages && data.log_messages.length > lastLogIndex) {
+                for (let i = lastLogIndex; i < data.log_messages.length; i++) {
+                    const line = document.createElement('div');
+                    line.textContent = data.log_messages[i];
+                    logsEl.appendChild(line);
+                }
+                lastLogIndex = data.log_messages.length;
+                logsEl.scrollTop = logsEl.scrollHeight;
+            }
+
+            if (data.state === 'COMPLETE') {
+                return; // Stop polling
+            }
+
+            setTimeout(pollStatus, 2000);
+        } catch (error) {
+            console.error('Polling error:', error);
+            setTimeout(pollStatus, 5000);
+        }
+    }
+
+    pollStatus();
+</script>
+{% endblock %}

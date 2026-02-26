@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Setup Zerodha Access</h2>
+<form action="/setup" method="post">
+    <label for="api_key">Zerodha API Key
+        <input type="text" id="api_key" name="api_key" placeholder="Enter API Key" value="{{ api_key }}" required>
+    </label>
+    
+    <label for="api_secret">Zerodha API Secret
+        <input type="password" id="api_secret" name="api_secret" placeholder="Enter API Secret" value="{{ api_secret }}" required>
+    </label>
+    
+    <button type="submit">Connect to Zerodha</button>
+</form>
+{% endblock %}
